@@ -10,19 +10,10 @@ mon = [
 gio_hang = {}
 
 
-
 def them_vao_gio(ma_mon, so_luong):
-    if so_luong <= 0:
-        return False
-
     for item in mon:
         if item["ma"] == ma_mon:
-            so_luong_hien_tai = gio_hang.get(ma_mon, 0)
-
-            if so_luong_hien_tai + so_luong > item["con_lai"]:
-                return False
-
-            gio_hang[ma_mon] = so_luong_hien_tai + so_luong
+            gio_hang[ma_mon] = gio_hang.get(ma_mon, 0) + so_luong
             return True
 
     return False
