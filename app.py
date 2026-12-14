@@ -28,8 +28,30 @@ def them_vao_gio(ma_mon, so_luong):
     return False
 
 
+
+
 def xem_gio_hang():
-    pass
+    tong_tien = 0
+
+    if not gio_hang:
+        print("Giỏ hàng trống!")
+        return 0
+
+    for item in mon:
+        ma_mon = item["ma"]
+
+        if ma_mon in gio_hang:
+            so_luong = gio_hang[ma_mon]
+            thanh_tien = item["gia"] * so_luong
+
+            print("Tên món:", item["ten"])
+            print("Số lượng:", so_luong)
+            print("Thành tiền:", thanh_tien, "đồng")
+
+            tong_tien += thanh_tien
+
+    print("Tổng tiền:", tong_tien, "đồng")
+    return tong_tien
 
 def thanh_toan(tien_khach_dua):
     pass
